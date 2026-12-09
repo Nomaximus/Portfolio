@@ -105,25 +105,25 @@ const approachSlides = [
   {
     title: 'Understand the need',
     detail: 'Start with the people, context, and problem behind the process.',
-    src: publicAsset('Img/unireserve-home.jpg'),
+    src: '',
     alt: 'UniReserve homepage showing the facility booking service',
   },
   {
     title: 'Map the workflow',
     detail: 'Make handoffs, decisions, and friction points visible.',
-    src: publicAsset('Img/unireserve-how-it-works.jpg'),
+    src: '',
     alt: 'UniReserve booking steps presented as a workflow',
   },
   {
     title: 'Design for people',
     detail: 'Shape clear screens around what users need to do.',
-    src: publicAsset('Img/unireserve-student-dashboard.jpg'),
+    src: '',
     alt: 'UniReserve student dashboard with booking information',
   },
   {
     title: 'Learn and improve',
     detail: 'Use feedback and useful data to keep improving the system.',
-    src: publicAsset('Img/unireserve-analytics.jpg'),
+    src: '',
     alt: 'UniReserve analytics dashboard summarizing booking activity',
   },
 ];
