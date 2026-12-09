@@ -88,15 +88,15 @@ const projects = [
     title: 'Communication System',
     category: 'Information Technology',
     icon: 'fa-comments',
-    summary: 'A comprehensive communication platform designed to facilitate seamless interaction between students, faculty, and administration.',
-    highlights: ['Real-time messaging', 'Notification system', 'User-friendly interface'],
+    summary: 'A comprehensive communication platform designed to facilitate seamless interaction between staff withing an organization.',
+    highlights: ['Real-time messaging', 'Notification system', 'User-friendly interface','Gantt chart maker'],
     tags: ['Communication', 'Collaboration', 'Web Application','Prototype Design','Individual Projects'],
     link: 'https://github.com/nomaximus/IMS566-ABDUL-KHALIQ-BIN-ABDUL-RAHMAN',
     gallery: [
-      { src: publicAsset('Img/Project2.webp'), label: 'Communication System homepage' },
-      { src: publicAsset('Img/Project2_2.png'), label: 'Chat interface' },
-      { src: publicAsset('Img/Project2_3.png'), label: 'Notification center' },
-      { src: publicAsset('Img/Project2_4.jpeg'), label: 'Mobile view', orientation: 'portrait' },
+      { src: publicAsset(''), label: 'Communication System homepage' },
+      { src: publicAsset(''), label: 'Chat interface' },
+      { src: publicAsset(''), label: 'Notification center' },
+      { src: publicAsset(''), label: 'Mobile view', orientation: 'portrait' },
     ],
   }
 ];
