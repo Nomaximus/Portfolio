@@ -101,6 +101,32 @@ const projects = [
   }
 ];
 
+const approachSlides = [
+  {
+    title: 'Understand the need',
+    detail: 'Start with the people, context, and problem behind the process.',
+    src: publicAsset('Img/unireserve-home.jpg'),
+    alt: 'UniReserve homepage showing the facility booking service',
+  },
+  {
+    title: 'Map the workflow',
+    detail: 'Make handoffs, decisions, and friction points visible.',
+    src: publicAsset('Img/unireserve-how-it-works.jpg'),
+    alt: 'UniReserve booking steps presented as a workflow',
+  },
+  {
+    title: 'Design for people',
+    detail: 'Shape clear screens around what users need to do.',
+    src: publicAsset('Img/unireserve-student-dashboard.jpg'),
+    alt: 'UniReserve student dashboard with booking information',
+  },
+  {
+    title: 'Learn and improve',
+    detail: 'Use feedback and useful data to keep improving the system.',
+    src: publicAsset('Img/unireserve-analytics.jpg'),
+    alt: 'UniReserve analytics dashboard summarizing booking activity',
+  },
+];
 
 const journey = [
   {
@@ -194,6 +220,122 @@ function SkillGrid({ limit }) {
         </article>
       ))}
     </div>
+  );
+}
+
+function ApproachShowcase({ statement, compact = false, showLink = false }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const dragStartRef = useRef(null);
+  const suppressClickRef = useRef(false);
+  const count = approachSlides.length;
+  const previousIndex = (activeIndex - 1 + count) % count;
+  const nextIndex = (activeIndex + 1) % count;
+
+  function moveSlide(direction) {
+    setActiveIndex((current) => (current + direction + count) % count);
+  }
+
+  function handlePointerDown(event) {
+    suppressClickRef.current = false;
+    if (event.target instanceof Element && event.target.closest('.approach-arrow, .approach-gallery-dots button')) return;
+    dragStartRef.current = { x: event.clientX, y: event.clientY };
+  }
+
+  function handlePointerUp(event) {
+    if (!dragStartRef.current) return;
+    const deltaX = event.clientX - dragStartRef.current.x;
+    const deltaY = event.clientY - dragStartRef.current.y;
+    dragStartRef.current = null;
+    if (Math.abs(deltaX) >= 42 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      suppressClickRef.current = true;
+      moveSlide(deltaX < 0 ? 1 : -1);
+    }
+  }
+
+  function handleSlideClick(event, index, position) {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      if (event.detail !== 0) {
+        event.preventDefault();
+        return;
+      }
+    }
+    if (position === 'current') moveSlide(1);
+    else setActiveIndex(index);
+  }
+
+  function handleKeyDown(event) {
+    if (event.target instanceof HTMLElement && (event.target.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName))) return;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      moveSlide(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      moveSlide(1);
+    }
+  }
+
+  return (
+    <article className={`about-statement approach-showcase panel${compact ? ' is-stacked' : ''}`}>
+      <div className="approach-copy">
+        <span className="tiny-label">MY APPROACH</span>
+        <p>{statement}</p>
+        {showLink && <Link className="text-link" to="/about">More about me <Icon name="fa-arrow-right" /></Link>}
+      </div>
+      <div
+        className="approach-gallery"
+        role="region"
+        aria-label="My approach in action"
+        aria-roledescription="carousel"
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={() => { dragStartRef.current = null; }}
+      >
+        <div className="approach-gallery-heading"><span>APPROACH IN ACTION</span><span>DRAG OR USE ARROWS</span></div>
+        <div className="approach-gallery-stage">
+          <div className="approach-card-stack">
+            {approachSlides.map((slide, index) => {
+              const distance = (index - activeIndex + count) % count;
+              const position = distance === 0 ? 'current' : distance === 1 ? 'next' : distance === count - 1 ? 'prev' : 'far';
+
+              return (
+                <button
+                  type="button"
+                  className={`approach-slide approach-slide-${position}`}
+                  key={slide.title}
+                  onClick={(event) => handleSlideClick(event, index, position)}
+                  aria-label={position === 'current' ? `${index + 1} of ${count}: ${slide.title}. Activate to advance.` : `Show ${slide.title}`}
+                  aria-current={position === 'current' ? 'true' : undefined}
+                  aria-hidden={position === 'far' ? 'true' : undefined}
+                  tabIndex={position === 'far' ? -1 : 0}
+                >
+                  <img src={slide.src} alt={position === 'current' ? slide.alt : ''} loading="lazy" decoding="async" draggable="false" />
+                  {position === 'current' ? (
+                    <span className="approach-slide-caption">
+                      <span>{String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>
+                      <strong>{slide.title}</strong>
+                      <span>{slide.detail}</span>
+                    </span>
+                  ) : <span className="approach-slide-label">{slide.title}</span>}
+                </button>
+              );
+            })}
+          </div>
+          <button type="button" className="approach-arrow approach-arrow-prev" onClick={() => moveSlide(-1)} aria-label={`Previous: ${approachSlides[previousIndex].title}`}><Icon name="fa-chevron-left" /></button>
+          <button type="button" className="approach-arrow approach-arrow-next" onClick={() => moveSlide(1)} aria-label={`Next: ${approachSlides[nextIndex].title}`}><Icon name="fa-chevron-right" /></button>
+        </div>
+        <div className="approach-gallery-footer">
+          <span className="approach-gallery-count" aria-live="polite" aria-atomic="true">{String(activeIndex + 1).padStart(2, '0')} <i>/ {String(count).padStart(2, '0')}</i></span>
+          <div className="approach-gallery-dots" role="group" aria-label="Choose an approach step">
+            {approachSlides.map((slide, index) => (
+              <button type="button" key={slide.title} onClick={() => setActiveIndex(index)} aria-label={`Show ${slide.title}`} aria-pressed={index === activeIndex} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -567,7 +709,7 @@ export function HomePage() {
       </section>
       <section className="content-section section-wrap">
         <div className="section-heading section-heading-row"><div><span className="section-index">A QUICK INTRODUCTION</span><h2>Curiosity became <em>a method.</em></h2></div><p>I make organizational processes visible, question the friction, and shape systems people can actually use.</p></div>
-        <article className="about-statement panel"><span className="tiny-label">MY APPROACH</span><p>Every organization has a hidden architecture: handoffs, rules, records, and decisions. I’m interested in making them work better together.</p><Link className="text-link" to="/about">More about me <Icon name="fa-arrow-right" /></Link></article>
+        <ApproachShowcase statement="Every organization has a hidden architecture: handoffs, rules, records, and decisions. I’m interested in making them work better together." showLink />
       </section>
       <section className="content-section section-wrap"><div className="section-heading section-heading-row"><div><span className="section-index">A FEW THINGS I’VE BUILT</span><h2>Selected <em>work.</em></h2></div><Link className="text-link" to="/projects">All projects <Icon name="fa-arrow-right" /></Link></div><ProjectBrowser compact /></section>
       <section className="content-section section-wrap"><div className="section-heading section-heading-row"><div><span className="section-index">A SNAPSHOT OF MY TOOLKIT</span><h2>Systems thinking, <em>practical tools.</em></h2></div><Link className="text-link" to="/skills">Explore skills <Icon name="fa-arrow-right" /></Link></div><SkillGrid limit={3} /></section>
@@ -580,7 +722,7 @@ export function AboutPage() {
     <section className="route-page section-wrap">
       <PageHeading index="01" eyebrow="ABOUT" title="Curiosity became" accent="a method." description="I’m an Information System Management student interested in making the systems behind everyday work clearer, more connected, and easier to use." />
       <div className="about-grid">
-        <article className="about-statement panel"><span className="tiny-label">MY APPROACH</span><p>I make organizational architecture visible: map the process, question the friction, and shape a system people can actually use.</p></article>
+        <ApproachShowcase statement="I make organizational architecture visible: map the process, question the friction, and shape a system people can actually use." compact />
         <div className="principles">
           <article className="principle panel"><span className="principle-icon"><Icon name="fa-diagram-project" /></span><div><h2>Connected by design</h2><p>Bringing people, platforms, and information together into a cohesive experience.</p></div></article>
           <article className="principle panel"><span className="principle-icon"><Icon name="fa-database" /></span><div><h2>Data with purpose</h2><p>Protecting the meaning in data while making it useful for decisions and action.</p></div></article>

@@ -31,6 +31,7 @@ Open the local URL printed by Vite. Use the navigation to move between pages. Th
 - Page transitions, scroll-triggered section/card reveals, and coordinated hover animations across the site
 - Project search and category filtering
 - Project screenshot galleries with per-project image counts, large cover previews, arrow/keyboard/swipe/scroll navigation, zoom/pan, and thumbnails
+- An interactive, layered “My Approach” image deck with click, drag, arrow, and step controls
 - Project details dialogs (close with Escape or click outside)
 - Animated custom cursor enabled by default on desktop, with an interactive hover state and system-cursor toggle
 - Copy-email action and Formspree contact form
