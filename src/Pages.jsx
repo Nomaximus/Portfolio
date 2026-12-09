@@ -50,7 +50,7 @@ const projects = [
     icon: 'fa-volleyball',
     summary: 'A university sports booking platform for browsing facilities and equipment, checking venue details, and following a sign-in and approval-based reservation flow.',
     highlights: ['Sports facility catalog with venue and capacity details', 'Facility availability and reservation workflow', 'Sports equipment listings with available quantities', 'University sign-in and staff approval flow'],
-    tags: ['Facility Booking', 'Reservation Workflow', 'Equipment Lending'],
+    tags: ['Facility Booking', 'Reservation Workflow', 'Equipment Lending','Student Grouping Assignments'],
     link: 'https://unireserve.lamanrasmi.com',
     gallery: [
       { src: publicAsset('Img/Project2.webp'), label: 'Homepage overview' },
@@ -74,7 +74,7 @@ const projects = [
     icon: 'fa-users',
     summary: 'A student information portal bringing campus updates and resources together, with a latest-articles carousel and a student sign-in entry point.',
     highlights: ['Centralized student information', 'Campus article carousel', 'Academic support resources'],
-    tags: ['Student Services', 'Academic Support', 'Web Platform'],
+    tags: ['Student Services', 'Academic Support', 'Web Platform','Prototype Design','Individual Projects'],
     link: 'https://nomaximus.github.io/IMS566-ABDUL-KHALIQ-BIN-ABDUL-RAHMAN/',
     gallery: [
       { src: publicAsset('Img/Project1.webp'), label: 'Student Hub homepage' },
@@ -83,7 +83,24 @@ const projects = [
       { src: publicAsset('Img/Project1_4.jpeg'), label: 'Mobile view', orientation: 'portrait' },
     ],
   },
+  {
+    id: 'Communication System',
+    title: 'Communication System',
+    category: 'Information Technology',
+    icon: 'fa-comments',
+    summary: 'A comprehensive communication platform designed to facilitate seamless interaction between students, faculty, and administration.',
+    highlights: ['Real-time messaging', 'Notification system', 'User-friendly interface'],
+    tags: ['Communication', 'Collaboration', 'Web Application','Prototype Design','Individual Projects'],
+    link: 'https://github.com/nomaximus/IMS566-ABDUL-KHALIQ-BIN-ABDUL-RAHMAN',
+    gallery: [
+      { src: publicAsset('Img/Project2.webp'), label: 'Communication System homepage' },
+      { src: publicAsset('Img/Project2_2.png'), label: 'Chat interface' },
+      { src: publicAsset('Img/Project2_3.png'), label: 'Notification center' },
+      { src: publicAsset('Img/Project2_4.jpeg'), label: 'Mobile view', orientation: 'portrait' },
+    ],
+  }
 ];
+
 
 const journey = [
   {
@@ -198,7 +215,7 @@ function ProjectGrid({ items, onSelect, onPreview }) {
                     ? <img src={project.gallery[0].src} alt="" loading="lazy" decoding="async" />
                     : <span className="cover-empty"><Icon name="fa-image" /> Homepage screenshot coming soon</span>}
                   <span className="cover-hover"><span><Icon name="fa-up-right-and-down-left-from-center" /> EXPLORE PROJECT</span></span>
-                </span>
+                </span> 
               </span>
               <span className="cover-caption">
                 <span><strong>{project.gallery[0].label}</strong><small>HOMEPAGE PREVIEW</small></span>
