@@ -106,7 +106,7 @@ const approachSlides = [
     title: 'Understand the need',
     detail: 'Start with the people, context, and problem behind the process.',
     src: '',
-    alt: 'UniReserve homepage showing the facility booking service',
+    alt: 'Me',
   },
   {
     title: 'Map the workflow',
