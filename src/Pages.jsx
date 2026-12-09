@@ -93,10 +93,10 @@ const projects = [
     tags: ['Communication', 'Collaboration', 'Web Application','Prototype Design','Individual Projects'],
     link: 'https://github.com/nomaximus/IMS566-ABDUL-KHALIQ-BIN-ABDUL-RAHMAN',
     gallery: [
-      { src: publicAsset(''), label: 'Communication System homepage' },
-      { src: publicAsset(''), label: 'Chat interface' },
-      { src: publicAsset(''), label: 'Notification center' },
-      { src: publicAsset(''), label: 'Mobile view', orientation: 'portrait' },
+      { src: '', label: 'Communication System homepage' },
+      { src: '', label: 'Chat interface' },
+      { src: '', label: 'Notification center' },
+      { src: '', label: 'Mobile view', orientation: 'portrait' },
     ],
   }
 ];
@@ -383,10 +383,9 @@ function ProjectDialog({ project, imageViewer, onClose, onImageChange }) {
                           ) : (
                             <div className="empty-gallery-slot">
                               <span className="empty-slot-icon"><Icon name="fa-image" /></span>
-                              <span className="tiny-label">SCREENSHOT SLOT {String(index + 1).padStart(2, '0')}</span>
+                              <span className="tiny-label">COMING SOON</span>
                               <strong>{item.label}</strong>
-                              <p>Add an image to this gallery slot in <code>src/Pages.jsx</code>.</p>
-                              <span className="slot-file-hint">Place the file in <code>public/Img</code>, then add its path.</span>
+                              <p>This screen is still in development. Its screenshot will be added when ready.</p>
                             </div>
                           )}
                         </div>
