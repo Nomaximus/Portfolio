@@ -106,8 +106,6 @@ function Icon({ name }) {
 
 const socialProfiles = [
   { name: 'LinkedIn', handle: 'linkedin.com', url: 'https://www.linkedin.com/', icon: 'fa-linkedin-in', signal: 'PROFESSIONAL NETWORK' },
-  { name: 'TikTok', handle: 'tiktok.com', url: 'https://www.tiktok.com/', icon: 'fa-tiktok', signal: 'SHORT-FORM VIDEO' },
-  { name: 'Instagram', handle: '@aaliiiqq_', url: 'https://www.instagram.com/aaliiiqq_?stkn=bThwY28wcm1yb3E1&utm_source=qr', icon: 'fa-instagram', signal: 'PHOTO & STORY FEED' },
 ];
 
 function SocialLinks({ compact = false }) {
@@ -563,10 +561,10 @@ export function ContactPage() {
 
   async function copyEmail() {
     try {
-      await navigator.clipboard.writeText('abdul.khaliq@ism.edu');
+      await navigator.clipboard.writeText('Abdkhaliq89@gmail.com');
       setToast('Email copied to clipboard');
     } catch {
-      setToast('Clipboard unavailable. Email: abdul.khaliq@ism.edu');
+      setToast('Clipboard unavailable. Email: Abdkhaliq89@gmail.com');
     }
   }
 
@@ -576,7 +574,7 @@ export function ContactPage() {
         <span className="section-index">05 / GET IN TOUCH</span>
         <h1>Good systems start<br />with <em>a conversation.</em></h1>
         <p>Open to discussing information systems, collaborating on student projects, and exploring internship opportunities.</p>
-        <button type="button" className="email-copy" onClick={copyEmail}><Icon name="fa-envelope" /><span>abdul.khaliq@ism.edu</span><Icon name="fa-copy" /></button>
+        <button type="button" className="email-copy" onClick={copyEmail}><Icon name="fa-envelope" /><span>abdkhaliq89@gmail.com</span><Icon name="fa-copy" /></button>
         <div className="contact-location"><Icon name="fa-location-dot" /> Faculty of Information System Management</div>
         <SocialLinks />
       </div>
