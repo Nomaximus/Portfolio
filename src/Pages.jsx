@@ -213,7 +213,7 @@ function ProjectGrid({ items, onSelect, onPreview }) {
                 <span className="cover-screen">
                   {project.gallery[0].src
                     ? <img src={project.gallery[0].src} alt="" loading="lazy" decoding="async" />
-                    : <span className="cover-empty"><Icon name="fa-image" /> Homepage screenshot coming soon</span>}
+                    : <span className="cover-empty"><Icon name="fa-image" /> {project.gallery[0].label} coming soon</span>}
                   <span className="cover-hover"><span><Icon name="fa-up-right-and-down-left-from-center" /> EXPLORE PROJECT</span></span>
                 </span> 
               </span>
@@ -242,9 +242,11 @@ function ProjectDialog({ project, imageViewer, onClose, onImageChange }) {
   const [drag, setDrag] = useState(null);
   const [slidePhase, setSlidePhase] = useState('idle');
   const [slideDirection, setSlideDirection] = useState(-1);
+  const closeButtonRef = useRef(null);
   const wheelPhaseRef = useRef('idle');
   const slideTimerRef = useRef(0);
   const swipeStartRef = useRef(null);
+  const isOpen = Boolean(project || imageViewer);
   const galleryItem = imageViewer?.project.gallery[imageViewer.index];
   const tapeCards = imageViewer?.project.gallery.map((item, index) => {
     const count = imageViewer.project.gallery.length;
@@ -258,6 +260,15 @@ function ProjectDialog({ project, imageViewer, onClose, onImageChange }) {
   }, [imageViewer?.project.id, imageViewer?.index]);
 
   useEffect(() => () => window.clearTimeout(slideTimerRef.current), []);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const previousFocus = document.activeElement;
+    closeButtonRef.current?.focus();
+    return () => {
+      if (previousFocus instanceof HTMLElement && document.contains(previousFocus)) previousFocus.focus();
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!project && !imageViewer) return undefined;
@@ -324,10 +335,34 @@ function ProjectDialog({ project, imageViewer, onClose, onImageChange }) {
     if (zoom <= 1 && Math.abs(deltaX) >= 36 && Math.abs(deltaX) > Math.abs(deltaY)) transitionGallery(deltaX < 0 ? 1 : -1);
   }
 
+  function handleDialogKeyDown(event) {
+    if (event.key === 'Tab') {
+      const focusable = event.currentTarget.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])');
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !event.currentTarget.contains(document.activeElement))) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !event.currentTarget.contains(document.activeElement))) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
+
+    if (!imageViewer || (event.target instanceof HTMLElement && (event.target.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)))) return;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      transitionGallery(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      transitionGallery(1);
+    }
+  }
+
   return (
     <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <section className={imageViewer ? 'modal image-modal' : 'modal'} role="dialog" aria-modal="true" aria-label={imageViewer ? `${imageViewer.project.title} screenshot gallery` : `${project.title} project details`}>
-        <button type="button" className="modal-close" onClick={onClose} aria-label="Close dialog"><Icon name="fa-xmark" /></button>
+      <section className={imageViewer ? 'modal image-modal' : 'modal'} role="dialog" aria-modal="true" aria-label={imageViewer ? `${imageViewer.project.title} screenshot gallery` : `${project.title} project details`} onKeyDown={handleDialogKeyDown}>
+        <button ref={closeButtonRef} type="button" className="modal-close" onClick={onClose} aria-label="Close dialog"><Icon name="fa-xmark" /></button>
         {imageViewer ? (
           <div className="gallery-dialog-content">
             <div className="gallery-dialog-heading">
@@ -336,10 +371,10 @@ function ProjectDialog({ project, imageViewer, onClose, onImageChange }) {
                 <h2>{imageViewer.project.title}</h2>
                 <p>{galleryItem.label}</p>
               </div>
-              <div className="gallery-count-card"><span>SCREEN</span><strong>{String(imageViewer.index + 1).padStart(2, '0')}<i> / {String(imageViewer.project.gallery.length).padStart(2, '0')}</i></strong></div>
+              <div className="gallery-count-card"><span>SCREEN</span><strong aria-live="polite" aria-atomic="true">{String(imageViewer.index + 1).padStart(2, '0')}<i> / {String(imageViewer.project.gallery.length).padStart(2, '0')}</i></strong></div>
             </div>
             <div className="gallery-progress" role="progressbar" aria-label="Gallery position" aria-valuemin="1" aria-valuemax={imageViewer.project.gallery.length} aria-valuenow={imageViewer.index + 1}>
-              {imageViewer.project.gallery.map((item, index) => <span key={`progress-${item.label}`} className={index <= imageViewer.index ? 'is-filled' : ''} />)}
+              {imageViewer.project.gallery.map((item, index) => <span key={`${imageViewer.project.id}-progress-${index}`} className={index <= imageViewer.index ? 'is-filled' : ''} />)}
             </div>
             <div
               className={`image-stage-wrap slide-${slidePhase}`}
@@ -354,6 +389,7 @@ function ProjectDialog({ project, imageViewer, onClose, onImageChange }) {
                 '--entry-rotate': `${slideDirection * 12}deg`,
               }}
             >
+              <button type="button" className="gallery-arrow gallery-arrow-prev" onClick={() => transitionGallery(-1)} aria-label={`Previous image: ${imageViewer.project.gallery[(imageViewer.index - 1 + imageViewer.project.gallery.length) % imageViewer.project.gallery.length].label}`} aria-keyshortcuts="ArrowLeft" disabled={imageViewer.project.gallery.length < 2 || slidePhase !== 'idle'}><Icon name="fa-chevron-left" /></button>
               <div className="image-stage">
                 <div className="tape-track" aria-label="Project screenshot carousel">
                   {tapeCards.map(({ item, index, offset }) => offset === 0 ? (
@@ -365,7 +401,7 @@ function ProjectDialog({ project, imageViewer, onClose, onImageChange }) {
                             <img
                               className={`zoomed-image${zoom > 1 ? ' is-zoomed' : ''}`}
                               src={item.src}
-                              alt={`${imageViewer.project.title}: ${item.label}`}
+                              alt={item.alt || `${imageViewer.project.title}: ${item.label}`}
                               decoding="async"
                               style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
                               onPointerDown={(event) => {
@@ -409,7 +445,8 @@ function ProjectDialog({ project, imageViewer, onClose, onImageChange }) {
                   ))}
                 </div>
               </div>
-              <span className="gallery-scroll-cue"><Icon name="fa-computer-mouse" /> SCROLL OR SWIPE TO SLIDE</span>
+              <button type="button" className="gallery-arrow gallery-arrow-next" onClick={() => transitionGallery(1)} aria-label={`Next image: ${imageViewer.project.gallery[(imageViewer.index + 1) % imageViewer.project.gallery.length].label}`} aria-keyshortcuts="ArrowRight" disabled={imageViewer.project.gallery.length < 2 || slidePhase !== 'idle'}><Icon name="fa-chevron-right" /></button>
+              <span className="gallery-scroll-cue"><Icon name="fa-computer-mouse" /> ARROWS, SWIPE OR SCROLL TO SLIDE</span>
             </div>
             <div className="gallery-dialog-tools">
               <div className="zoom-controls" aria-label="Image zoom controls">
@@ -418,12 +455,12 @@ function ProjectDialog({ project, imageViewer, onClose, onImageChange }) {
                 <button type="button" onClick={() => zoomBy(0.25)} aria-label="Zoom in" disabled={zoom >= 3}><Icon name="fa-plus" /></button>
                 <button type="button" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }); }} aria-label="Reset zoom"><Icon name="fa-arrows-rotate" /> Reset</button>
               </div>
-              <span className="gallery-help"><Icon name="fa-wand-magic-sparkles" /> Scroll or swipe to slide <i /> Zoom with controls <i /> Drag image to pan</span>
+              <span className="gallery-help"><Icon name="fa-wand-magic-sparkles" /> Arrow keys or buttons to slide <i /> Swipe or scroll <i /> Zoom and drag to pan</span>
             </div>
             <div className="gallery-thumbnails" aria-label="Choose a screenshot">
               {imageViewer.project.gallery.map((item, index) => (
-                <button type="button" key={`${imageViewer.project.id}-thumb-${index}`} className={imageViewer.index === index ? 'gallery-thumbnail is-current' : 'gallery-thumbnail'} onClick={() => handleThumbnailSelect(index)} aria-label={`${item.src ? 'View' : 'Empty slot:'} ${item.label}`} disabled={slidePhase !== 'idle'}>
-                  {item.src ? <img src={item.src} alt="" loading="lazy" decoding="async" /> : <span className="thumbnail-empty"><Icon name="fa-plus" /></span>}
+                <button type="button" key={`${imageViewer.project.id}-thumb-${index}`} className={imageViewer.index === index ? 'gallery-thumbnail is-current' : 'gallery-thumbnail'} onClick={() => handleThumbnailSelect(index)} aria-label={`${item.src ? 'View' : 'Coming soon:'} ${item.label}`} disabled={slidePhase !== 'idle'}>
+                  {item.src ? <img src={item.src} alt="" loading="lazy" decoding="async" /> : <span className="thumbnail-empty"><Icon name="fa-hourglass-half" /></span>}
                   <span className="thumbnail-copy"><i>0{index + 1}</i><span>{item.label}</span></span>
                 </button>
               ))}
