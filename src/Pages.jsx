@@ -477,7 +477,7 @@ function ProjectBrowser({ compact = false }) {
         </div>
       )}
       <ProjectGrid
-        items={compact ? projects.slice(0, 2) : visibleProjects}
+        items={compact ? projects.slice(0, 3) : visibleProjects}
         onSelect={setSelectedProject}
         onPreview={(project, index) => setImageViewer({ project, index })}
       />
