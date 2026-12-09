@@ -106,6 +106,7 @@ function Icon({ name }) {
 
 const socialProfiles = [
   { name: 'LinkedIn', handle: 'linkedin.com', url: 'https://www.linkedin.com/', icon: 'fa-linkedin-in', signal: 'PROFESSIONAL NETWORK' },
+  { name: 'Email', handle: 'Abdkhaliq89@gmail.com', url: 'mailto:Abdkhaliq89@gmail.com', icon: 'fa-envelope', iconFamily: 'fa-solid', signal: 'SEND AN EMAIL' },
 ];
 
 function SocialLinks({ compact = false }) {
@@ -115,8 +116,8 @@ function SocialLinks({ compact = false }) {
         <span className="hero-social-label">FIND ME ONLINE</span>
         <div className="hero-social-links">
           {socialProfiles.map((profile) => (
-            <a href={profile.url} key={profile.name} target="_blank" rel="noopener noreferrer" aria-label={`Open ${profile.name}`}>
-              <i className={`fa-brands ${profile.icon}`} aria-hidden="true" />
+          <a href={profile.url} key={profile.name} target={profile.url.startsWith('mailto:') ? undefined : '_blank'} rel={profile.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'} aria-label={`${profile.name === 'Email' ? 'Email' : 'Open'} ${profile.name === 'Email' ? profile.handle : profile.name}`}>
+            <i className={`${profile.iconFamily || 'fa-brands'} ${profile.icon}`} aria-hidden="true" />
               <span>{profile.name}</span>
               <Icon name="fa-arrow-up-right-from-square" />
             </a>
@@ -130,7 +131,7 @@ function SocialLinks({ compact = false }) {
     <div className="social-console">
       <div className="social-console-heading">
         <span><span className="status-dot" /> SOCIAL UPLINK</span>
-        <span>3 CHANNELS ONLINE</span>
+        <span>{socialProfiles.length} {socialProfiles.length === 1 ? 'CHANNEL' : 'CHANNELS'} ONLINE</span>
       </div>
       <div className="social-link-grid">
         {socialProfiles.map((profile, index) => (
@@ -138,12 +139,12 @@ function SocialLinks({ compact = false }) {
             className="social-link-card"
             href={profile.url}
             key={profile.name}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open ${profile.name}`}
+            target={profile.url.startsWith('mailto:') ? undefined : '_blank'}
+            rel={profile.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+            aria-label={`${profile.name === 'Email' ? 'Email' : 'Open'} ${profile.name === 'Email' ? profile.handle : profile.name}`}
           >
             <span className="social-card-index">0{index + 1}</span>
-            <span className="social-card-icon"><i className={`fa-brands ${profile.icon}`} aria-hidden="true" /></span>
+            <span className="social-card-icon"><i className={`${profile.iconFamily || 'fa-brands'} ${profile.icon}`} aria-hidden="true" /></span>
             <span className="social-card-copy"><strong>{profile.name}</strong><small>{profile.handle}</small></span>
             <span className="social-card-open"><Icon name="fa-arrow-up-right-from-square" /></span>
             <span className="social-card-signal">{profile.signal}</span>
