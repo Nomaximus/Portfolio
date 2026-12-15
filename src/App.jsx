@@ -173,7 +173,7 @@ function Portfolio() {
       <header className="site-header">
         <NavLink className="brand" to="/" aria-label="Abdul Khaliq, home">
           <span className="brand-mark">AK</span>
-          <span className="brand-copy"><strong>Abdul Khaliq</strong><small>Information Systems · 2026</small></span>
+          <span className="brand-copy"><strong>Abdul Khaliq</strong><small>Information Science · 2027</small></span>
         </NavLink>
         <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
           {navigation.map(([path, label]) => (
@@ -218,9 +218,9 @@ function Portfolio() {
       <footer className="site-footer section-wrap">
         <NavLink to="/" className="brand">
           <span className="brand-mark">AK</span>
-          <span className="brand-copy"><strong>Abdul Khaliq</strong><small>Information Systems · 2026</small></span>
+          <span className="brand-copy"><strong>Abdul Khaliq</strong><small>Information Science · 2027</small></span>
         </NavLink>
-        <span>© 2026 Abdul Khaliq. All rights reserved.</span>
+        <span>© 2027 Abdul Khaliq. All rights reserved.</span>
         <NavLink className="back-top" to="/">Back home ↑</NavLink>
       </footer>
     </div>

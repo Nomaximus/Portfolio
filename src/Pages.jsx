@@ -5,40 +5,40 @@ const publicAsset = (path) => `${import.meta.env.BASE_URL}${path}`;
 
 const skills = [
   {
-    icon: 'fa-sitemap',
-    title: 'ERP & process design',
-    summary: 'Modeling business processes, ERP modules, and operational workflows.',
-    tags: ['SAP S/4HANA', 'Odoo', 'Camunda', 'BPMN 2.0'],
-  },
-  {
     icon: 'fa-database',
-    title: 'Data architecture',
-    summary: 'Designing relational structures, queries, and information flows.',
-    tags: ['PostgreSQL', 'MySQL', 'ERD Modeling', 'Redis'],
-  },
-  {
-    icon: 'fa-shield-halved',
-    title: 'Governance & risk',
-    summary: 'Applying practical controls and governance frameworks to systems.',
-    tags: ['ITIL v4', 'ISO 27001', 'COBIT 2019', 'AWS IAM'],
+    title: 'Data & database design',
+    summary: 'Structuring and analyzing data with relational models and reporting tools.',
+    tags: ['ERD', 'Relational Modeling', 'SQL', 'Excel'],
   },
   {
     icon: 'fa-chart-pie',
     title: 'Business intelligence',
-    summary: 'Turning operational data into useful reporting and indicators.',
-    tags: ['Power BI', 'SQL', 'Python', 'KPI Metrics'],
+    summary: 'Creating dashboards and turning data into clear, useful insights.',
+    tags: ['Power BI', 'SPSS', 'Tableau', 'OpenRefine'],
+  },
+  {
+    icon: 'fa-sitemap',
+    title: 'System design',
+    summary: 'Planning system architecture, workflows, and information structures.',
+    tags: ['System Architecture', 'ERD', 'SQL', 'PHP'],
+  },
+  {
+    icon: 'fa-code',
+    title: 'Web development',
+    summary: 'Building practical interfaces and web-based information systems.',
+    tags: ['JavaScript', 'HTML', 'CSS', 'React', 'Tailwind CSS', 'Bootstrap'],
   },
   {
     icon: 'fa-clipboard-check',
     title: 'Systems analysis',
-    summary: 'Clarifying requirements, use cases, and delivery priorities.',
-    tags: ['FRS', 'UML', 'Agile', 'Jira'],
+    summary: 'Clarifying requirements and organizing records and operational information.',
+    tags: ['Microsoft 365', 'Project Management', 'Data Analysis'],
   },
   {
-    icon: 'fa-plug',
-    title: 'Integration',
-    summary: 'Connecting services with clear API contracts and data exchange.',
-    tags: ['REST API', 'JSON', 'Postman', 'Webhooks'],
+    icon: 'fa-language',
+    title: 'Communication',
+    summary: 'Working effectively across institutional, academic, and community settings.',
+    tags: ['English', 'Bahasa Melayu', 'Japanese (Beginner)', 'Prompt Engineering'],
   },
 ];
 
@@ -83,22 +83,6 @@ const projects = [
       { src: publicAsset('Img/Project1_4.jpeg'), label: 'Mobile view', orientation: 'portrait' },
     ],
   },
-  {
-    id: 'Communication System',
-    title: 'Communication System',
-    category: 'Information Technology',
-    icon: 'fa-comments',
-    summary: 'A comprehensive communication platform designed to facilitate seamless interaction between staff withing an organization.',
-    highlights: ['Real-time messaging', 'Notification system', 'User-friendly interface','Gantt chart maker'],
-    tags: ['Communication', 'Collaboration', 'Web Application','Prototype Design','Individual Projects'],
-    link: 'https://github.com/nomaximus/IMS566-ABDUL-KHALIQ-BIN-ABDUL-RAHMAN',
-    gallery: [
-      { src: '', label: 'Communication System homepage' },
-      { src: '', label: 'Chat interface' },
-      { src: '', label: 'Notification center' },
-      { src: '', label: 'Mobile view', orientation: 'portrait' },
-    ],
-  }
 ];
 
 const approachSlides = [
@@ -130,16 +114,39 @@ const approachSlides = [
 
 const journey = [
   {
-    period: '2025 — 2027',
-    title: 'B.Sc. Information System Management',
-    place: 'Universiti Teknologi MARA,Cawangan Selangor',
-    detail: "Focusing on enterprise resource planning, database design, IT service management, and business process modeling. Dean's List honors.",
+    period: '2025 — Present',
+    title: 'Bachelor of Information Science (Honours), Information System Management',
+    place: 'Universiti Teknologi MARA, Puncak Perdana Campus, Selangor',
+    detail: 'CGPA: 3.47.',
+    type: 'EDUCATION',
   },
   {
-    period: '2023 — 2024',
-    title: 'Diploma in Information Management',
-    place: 'Universiti Teknologi MARA,Cawangan Sarawak',
-    detail: 'Studied information management and contributed to enterprise workflow mapping and ERP integration exercises.',
+    period: '2023 — 2025',
+    title: 'Diploma in Information Science',
+    place: 'Universiti Teknologi MARA, Puncak Perdana Campus, Selangor',
+    detail: 'CGPA: 3.25.',
+    type: 'EDUCATION',
+  },
+  {
+    period: 'Feb — May 2025',
+    title: 'Intern, Dewan Undangan Negeri Sarawak',
+    place: 'Sarawak, Malaysia',
+    detail: 'Handled confidential documents, supported event logistics, organized tenders in Excel, edited Hansard records, and assisted with authorized disposal and archiving.',
+    type: 'EXPERIENCE',
+  },
+  {
+    period: 'Feb — May 2025',
+    title: 'Family Food Stall Operations',
+    place: 'Burger Hawra’s',
+    detail: 'Built a cash flow model, set up operations with self-funded capital, and managed weekly ingredient inventory.',
+    type: 'EXPERIENCE',
+  },
+  {
+    period: '2024 — 2025',
+    title: 'Student Leadership & Community Outreach',
+    place: 'UiTM Cawangan Sarawak',
+    detail: 'Led outreach coordination, served as Assistant Vice-President of the Student Development Department, and managed class outreach logistics.',
+    type: 'LEADERSHIP',
   },
 ];
 
@@ -148,7 +155,6 @@ function Icon({ name }) {
 }
 
 const socialProfiles = [
-  { name: 'LinkedIn', handle: 'linkedin.com', url: 'https://www.linkedin.com/', icon: 'fa-linkedin-in', signal: 'PROFESSIONAL NETWORK' },
   { name: 'Email', handle: 'Abdkhaliq89@gmail.com', url: 'mailto:Abdkhaliq89@gmail.com', icon: 'fa-envelope', iconFamily: 'fa-solid', signal: 'SEND AN EMAIL' },
 ];
 
@@ -673,9 +679,9 @@ function Timeline() {
   return (
     <div className="timeline">
       {journey.map((item) => (
-        <article className="timeline-item" key={item.period}>
+        <article className="timeline-item" key={`${item.period}-${item.title}`}>
           <span className="timeline-period">{item.period}</span>
-          <div className="timeline-card panel"><span className="tiny-label">EDUCATION</span><h2>{item.title}</h2><p className="timeline-place">{item.place}</p><p>{item.detail}</p></div>
+          <div className="timeline-card panel"><span className="tiny-label">{item.type}</span><h2>{item.title}</h2><p className="timeline-place">{item.place}</p><p>{item.detail}</p></div>
         </article>
       ))}
     </div>
@@ -690,7 +696,7 @@ export function HomePage() {
           <div className="eyebrow"><span className="status-dot" /> BACHELOR OF INFORMATION SCIENCE · UiTM</div>
           <p className="hero-kicker">People, processes & technology.</p>
           <h1>Building systems that make <span data-text="work make sense.">work make sense.</span></h1>
-          <p className="hero-description">I’m Abdul Khaliq, an Information System Management student interested in designing clear, connected, and reliable digital experiences.</p>
+          <p className="hero-description">I’m Abdul Khaliq, an Information Science student combining institutional records experience, data analytics, database design, and system development to support real operational needs.</p>
           <div className="hero-actions">
             <Link className="button button-primary" to="/projects">Explore my work <Icon name="fa-arrow-right" /></Link>
             <Link className="button button-quiet" to="/contact">Let’s connect <Icon name="fa-arrow-right" /></Link>
@@ -700,12 +706,12 @@ export function HomePage() {
         </div>
         <div className="hero-visual">
           <div className="portrait-frame"><img src={publicAsset('Img/Abdul_khaliq.webp')} alt="Portrait of Abdul Khaliq" width="1100" height="1556" fetchPriority="high" decoding="async" /><div className="portrait-caption"><span className="status-dot" /> OPEN TO OPPORTUNITIES</div></div>
-          <div className="floating-card"><span className="floating-index">CURRENT FOCUS</span><strong>From workflow<br />to wisdom.</strong><span>ERP · Data · Governance</span></div>
+          <div className="floating-card"><span className="floating-index">CURRENT FOCUS</span><strong>From records<br />to insight.</strong><span>Data · BI · System Design</span></div>
           <div className="orbit orbit-one" /><div className="orbit orbit-two" />
         </div>
       </section>
       <section className="metrics section-wrap" aria-label="Portfolio highlights">
-        <div><strong>2+</strong><span>Student projects</span></div><div><strong>12+</strong><span>BPMN workflows</span></div><div><strong>3.47</strong><span>Academic CGPA</span></div><div><strong>6</strong><span>Areas of practice</span></div>
+        <div><strong>2</strong><span>Featured projects</span></div><div><strong>2025</strong><span>Institutional internship</span></div><div><strong>3.47</strong><span>Current CGPA</span></div><div><strong>6</strong><span>Core skill areas</span></div>
       </section>
       <section className="content-section section-wrap">
         <div className="section-heading section-heading-row"><div><span className="section-index">A QUICK INTRODUCTION</span><h2>Curiosity became <em>a method.</em></h2></div><p>I make organizational processes visible, question the friction, and shape systems people can actually use.</p></div>
@@ -720,7 +726,7 @@ export function HomePage() {
 export function AboutPage() {
   return (
     <section className="route-page section-wrap">
-      <PageHeading index="01" eyebrow="ABOUT" title="Curiosity became" accent="a method." description="I’m an Information System Management student interested in making the systems behind everyday work clearer, more connected, and easier to use." />
+      <PageHeading index="01" eyebrow="ABOUT" title="Curiosity became" accent="a method." description="I’m an Information Science student with institutional records experience and hands-on skills in data analytics, database design, system architecture, and web development." />
       <div className="about-grid">
         <ApproachShowcase statement="I make organizational architecture visible: map the process, question the friction, and shape a system people can actually use." compact />
         <div className="principles">
@@ -729,13 +735,13 @@ export function AboutPage() {
           <article className="principle panel"><span className="principle-icon"><Icon name="fa-shield-halved" /></span><div><h2>Reliable by practice</h2><p>Using governance to create clarity, accountability, and dependable systems.</p></div></article>
         </div>
       </div>
-      <div className="about-photo panel"><img src={publicAsset('Img/Abdul_khaliq.webp')} alt="Abdul Khaliq" width="1100" height="1556" loading="lazy" decoding="async" /><div><span className="tiny-label">CURRENT FOCUS</span><h2>From workflow<br />to wisdom.</h2><p>ERP integration · BI data architecture · IT governance</p></div></div>
+      <div className="about-photo panel"><img src={publicAsset('Img/Abdul_khaliq.webp')} alt="Abdul Khaliq" width="1100" height="1556" loading="lazy" decoding="async" /><div><span className="tiny-label">CURRENT FOCUS</span><h2>From records<br />to insight.</h2><p>Database design · Power BI · System architecture</p></div></div>
     </section>
   );
 }
 
 export function SkillsPage() {
-  return <section className="route-page section-wrap"><PageHeading index="02" eyebrow="TOOLKIT" title="Systems thinking," accent="practical tools." description="Technical foundations and structured methods for designing and improving information systems." /><SkillGrid /></section>;
+  return <section className="route-page section-wrap"><PageHeading index="02" eyebrow="TOOLKIT" title="Systems thinking," accent="practical tools." description="Data, database design, business intelligence, web development, and information system methods." /><SkillGrid /></section>;
 }
 
 export function ProjectsPage() {
@@ -743,7 +749,7 @@ export function ProjectsPage() {
 }
 
 export function JourneyPage() {
-  return <section className="route-page section-wrap"><PageHeading index="04" eyebrow="THE JOURNEY" title="Learning by" accent="connecting dots." description="Building a foundation in information management, enterprise systems, and service design." /><Timeline /></section>;
+  return <section className="route-page section-wrap"><PageHeading index="04" eyebrow="THE JOURNEY" title="Learning by" accent="connecting dots." description="Education, institutional experience, and leadership that support practical information systems work." /><Timeline /></section>;
 }
 
 export function ContactPage() {
@@ -769,9 +775,9 @@ export function ContactPage() {
       <div className="contact-copy">
         <span className="section-index">05 / GET IN TOUCH</span>
         <h1>Good systems start<br />with <em>a conversation.</em></h1>
-        <p>Open to discussing information systems, collaborating on student projects, and exploring internship opportunities.</p>
+        <p>Seeking a 24-week internship from 15 February to 30 July 2027, and open to information systems, data, and system development opportunities.</p>
         <button type="button" className="email-copy" onClick={copyEmail}><Icon name="fa-envelope" /><span>abdkhaliq89@gmail.com</span><Icon name="fa-copy" /></button>
-        <div className="contact-location"><Icon name="fa-location-dot" /> Faculty of Information System Management</div>
+        <div className="contact-location"><Icon name="fa-location-dot" /> Kuching, Sarawak · UiTM Puncak Perdana, Selangor</div>
         <SocialLinks />
       </div>
       <form className="contact-form panel" action="https://formspree.io/f/mgaonnek" method="POST">
