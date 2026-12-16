@@ -701,14 +701,30 @@ function ProjectBrowser({ compact = false }) {
 }
 
 function Timeline() {
+  const categories = [...new Set(journey.map((item) => item.type))];
+
   return (
-    <div className="timeline">
-      {journey.map((item) => (
-        <article className="timeline-item" key={`${item.period}-${item.title}`}>
-          <span className="timeline-period">{item.period}</span>
-          <div className="timeline-card panel"><span className="tiny-label">{item.type}</span><h2>{item.title}</h2><p className="timeline-place">{item.place}</p><p>{item.detail}</p></div>
-        </article>
-      ))}
+    <div className="journey-categories">
+      {categories.map((category) => {
+        const items = journey.filter((item) => item.type === category);
+
+        return (
+          <section className="journey-category" key={category} aria-labelledby={`journey-${category.toLowerCase()}`}>
+            <div className="journey-category-heading">
+              <h2 id={`journey-${category.toLowerCase()}`}>{category.toLowerCase()}</h2>
+              <span>{String(items.length).padStart(2, '0')} {items.length === 1 ? 'ENTRY' : 'ENTRIES'}</span>
+            </div>
+            <div className="timeline">
+              {items.map((item) => (
+                <article className="timeline-item" key={`${item.period}-${item.title}`}>
+                  <span className="timeline-period">{item.period}</span>
+                  <div className="timeline-card panel"><span className="tiny-label">{item.type}</span><h2>{item.title}</h2><p className="timeline-place">{item.place}</p><p>{item.detail}</p></div>
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }
