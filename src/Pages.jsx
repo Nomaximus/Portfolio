@@ -86,7 +86,7 @@ const projects = [
   {
     id: 'E-Communication',
     title: 'E-Communication',
-    category: 'Development Project Software',
+    category: 'Development Project Software, Capstone Project, Capstone',
     icon: 'fa-users',
     summary: 'A system that bring localized communication within organizations. Secure, Confidential, Better.',
     highlights: ['Localized Communication', 'Built-in WBS', 'Confidential more secure than email'],
