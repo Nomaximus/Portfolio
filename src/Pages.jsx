@@ -679,7 +679,7 @@ function ProjectBrowser({ compact = false }) {
         <div className="project-tools">
           <label className="search-box"><Icon name="fa-magnifying-glass" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search projects or skills" aria-label="Search projects" /></label>
           <div className="filter-group" aria-label="Filter projects by type">
-            {[['all', 'All work'], ['student', 'Student systems']].map(([value, label]) => (
+            {[['all', 'All work'], ['student', 'Student systems'], ['capstone', 'Capstone Project']].map(([value, label]) => (
               <button type="button" key={value} onClick={() => setCategory(value)} className={category === value ? 'filter-button selected' : 'filter-button'} aria-pressed={category === value}>{label}</button>
             ))}
           </div>
