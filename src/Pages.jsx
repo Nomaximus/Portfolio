@@ -86,7 +86,7 @@ const projects = [
   {
     id: 'E-Communication',
     title: 'E-Communication',
-    category: 'Development Project Software, Capstone Project, Capstone',
+    category: 'Development Project Software, Capstone Project,',
     icon: 'fa-users',
     summary: 'A system that bring localized communication within organizations. Secure, Confidential, Better.',
     highlights: ['Localized Communication', 'Built-in WBS', 'Confidential more secure than email'],
@@ -679,7 +679,7 @@ function ProjectBrowser({ compact = false }) {
         <div className="project-tools">
           <label className="search-box"><Icon name="fa-magnifying-glass" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search projects or skills" aria-label="Search projects" /></label>
           <div className="filter-group" aria-label="Filter projects by type">
-            {[['all', 'All work'], ['student', 'Student systems'], ['capstone', 'Capstone Project']].map(([value, label]) => (
+            {[['all', 'All work'], ['student', 'Student systems'], ['capstone', 'Capstone Project'], ['facility', 'Facility Booking']].map(([value, label]) => (
               <button type="button" key={value} onClick={() => setCategory(value)} className={category === value ? 'filter-button selected' : 'filter-button'} aria-pressed={category === value}>{label}</button>
             ))}
           </div>
