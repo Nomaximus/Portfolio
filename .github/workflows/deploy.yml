@@ -29,6 +29,20 @@ jobs:
         run: npm ci
       - name: Build portfolio
         run: npm run build
+      - name: Verify generated entry assets
+        run: |
+          node --input-type=module -e '
+          import { existsSync, readFileSync } from "node:fs";
+          import { join } from "node:path";
+          const html = readFileSync("dist/index.html", "utf8");
+          const assets = [...html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)].map((match) => match[1]);
+          if (!assets.some((asset) => asset.endsWith(".js")) || !assets.some((asset) => asset.endsWith(".css"))) {
+            throw new Error("The generated entry page is missing its JavaScript or CSS bundle.");
+          }
+          for (const asset of assets) {
+            if (!existsSync(join("dist", asset))) throw new Error(`Generated asset is missing: ${asset}`);
+          }
+          '
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -12,6 +12,8 @@ The `react-portfolio` folder is the repository root for this version. Open this 
 4. On GitHub, open the repository's **Settings > Pages** and set **Build and deployment > Source** to **GitHub Actions**.
 5. Open the Pages URL shown in **Settings > Pages** after the deployment workflow finishes.
 
+The published portfolio is available at [https://nomaximus.github.io/Portfolio/](https://nomaximus.github.io/Portfolio/).
+
 After setup, edit the files in this folder and use **Source Control > Commit** and **Sync Changes** in VS Code to publish updates. The older HTML portfolio outside this folder is not included in this React repository.
 
 ## Run locally
