@@ -83,6 +83,22 @@ const projects = [
       { src: publicAsset('Img/Project1_4.jpeg'), label: 'Mobile view', orientation: 'portrait' },
     ],
   },
+  {
+    id: 'E-Communication',
+    title: 'E-Communication',
+    category: 'Development Project Software',
+    icon: 'fa-users',
+    summary: 'A system that bring localized communication within organizations. Secure, Confidential, Better.',
+    highlights: ['Localized Communication', 'Built-in WBS', 'Confidential more secure than email'],
+    tags: ['E-Commerce', 'Localized Communication', 'Capstone Project','Prototype Design','Individual Projects'],
+    link: '',
+    gallery: [
+      { src: '' },
+      { src: '' },
+      { src: '' },
+      { src: '' },
+    ],
+  },
 ];
 
 const approachSlides = [
