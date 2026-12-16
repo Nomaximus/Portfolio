@@ -93,10 +93,10 @@ const projects = [
     tags: ['E-Commerce', 'Localized Communication', 'Capstone Project','Prototype Design','Individual Projects'],
     link: '',
     gallery: [
-      { src: '' },
-      { src: '' },
-      { src: '' },
-      { src: '' },
+      { src: '', label: 'Localized communication overview' },
+      { src: '', label: 'Work breakdown structure' },
+      { src: '', label: 'Secure messaging flow' },
+      { src: '', label: 'System dashboard' },
     ],
   },
 ];
@@ -333,7 +333,7 @@ function ApproachShowcase({ statement, compact = false, showLink = false }) {
                   aria-hidden={position === 'far' ? 'true' : undefined}
                   tabIndex={position === 'far' ? -1 : 0}
                 >
-                  <img src={slide.src} alt={position === 'current' ? slide.alt : ''} loading="lazy" decoding="async" draggable="false" />
+                  {slide.src && <img src={slide.src} alt={position === 'current' ? slide.alt : ''} loading="lazy" decoding="async" draggable="false" />}
                   {position === 'current' ? (
                     <span className="approach-slide-caption">
                       <span>{String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>
@@ -361,6 +361,15 @@ function ApproachShowcase({ statement, compact = false, showLink = false }) {
   );
 }
 
+function getProjectHostname(link) {
+  if (!link) return 'NO LIVE LINK';
+  try {
+    return new URL(link).hostname;
+  } catch {
+    return 'NO LIVE LINK';
+  }
+}
+
 function ProjectGrid({ items, onSelect, onPreview }) {
   return (
     <div className="project-grid">
@@ -371,7 +380,7 @@ function ProjectGrid({ items, onSelect, onPreview }) {
               <span className="cover-browser" aria-hidden="true">
                 <span className="cover-browser-bar">
                   <span className="browser-dots"><i /><i /><i /></span>
-                  <span className="browser-address"><Icon name="fa-lock" /> {new URL(project.link).hostname}</span>
+                  <span className="browser-address"><Icon name="fa-lock" /> {getProjectHostname(project.link)}</span>
                   <span className="browser-status"><span className="status-dot" /> SCREEN CAPTURE</span>
                 </span>
                 <span className="cover-screen">
@@ -638,7 +647,7 @@ function ProjectDialog({ project, imageViewer, onClose, onImageChange }) {
             <h3>Project highlights</h3>
             <ul>{project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
             <div className="tag-list">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-            <a className="button button-primary modal-project-link" href={project.link} target="_blank" rel="noreferrer">Visit project <Icon name="fa-arrow-up-right-from-square" /></a>
+            {project.link && <a className="button button-primary modal-project-link" href={project.link} target="_blank" rel="noreferrer">Visit project <Icon name="fa-arrow-up-right-from-square" /></a>}
           </>
         )}
       </section>
