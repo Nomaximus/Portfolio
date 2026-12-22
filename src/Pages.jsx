@@ -93,7 +93,7 @@ const projects = [
     tags: ['E-Commerce', 'Localized Communication', 'Capstone Project','Prototype Design','Individual Projects'],
     link: '',
     gallery: [
-      { src: '', label: 'Localized communication overview' },
+      { src: publicAsset(''), label: 'Localized communication overview' },
       { src: '', label: 'Work breakdown structure' },
       { src: '', label: 'Secure messaging flow' },
       { src: '', label: 'System dashboard' },
@@ -105,25 +105,26 @@ const approachSlides = [
   {
     title: 'Understand the need',
     detail: 'Start with the people, context, and problem behind the process.',
-    src: '',
+    src: publicAsset('Img/Background_1.jpeg'),
     alt: 'Me',
   },
   {
     title: 'Map the workflow',
     detail: 'Make handoffs, decisions, and friction points visible.',
-    src: '',
+    src: publicAsset('Img/Background_2.jpeg'),
     alt: 'UniReserve booking steps presented as a workflow',
   },
   {
     title: 'Design for people',
     detail: 'Shape clear screens around what users need to do.',
-    src: '',
+    src: publicAsset('Img/Background_3.jpeg'),
     alt: 'UniReserve student dashboard with booking information',
+    objectPosition: '50% 42%',
   },
   {
     title: 'Learn and improve',
     detail: 'Use feedback and useful data to keep improving the system.',
-    src: '',
+    src: publicAsset('Img/Background_4.jpeg'),
     alt: 'UniReserve analytics dashboard summarizing booking activity',
   },
 ];
@@ -300,14 +301,14 @@ function ApproachShowcase({ statement, compact = false, showLink = false }) {
   return (
     <article className={`about-statement approach-showcase panel${compact ? ' is-stacked' : ''}`}>
       <div className="approach-copy">
-        <span className="tiny-label">MY APPROACH</span>
+        <span className="tiny-label">My Background</span>
         <p>{statement}</p>
         {showLink && <Link className="text-link" to="/about">More about me <Icon name="fa-arrow-right" /></Link>}
       </div>
       <div
         className="approach-gallery"
         role="region"
-        aria-label="My approach in action"
+        aria-label="Activities in action"
         aria-roledescription="carousel"
         tabIndex={0}
         onKeyDown={handleKeyDown}
@@ -315,7 +316,7 @@ function ApproachShowcase({ statement, compact = false, showLink = false }) {
         onPointerUp={handlePointerUp}
         onPointerCancel={() => { dragStartRef.current = null; }}
       >
-        <div className="approach-gallery-heading"><span>APPROACH IN ACTION</span><span>DRAG OR USE ARROWS</span></div>
+        <div className="approach-gallery-heading"><span>ACTIVITIES IN ACTION</span><span>DRAG OR USE ARROWS</span></div>
         <div className="approach-gallery-stage">
           <div className="approach-card-stack">
             {approachSlides.map((slide, index) => {
@@ -333,7 +334,7 @@ function ApproachShowcase({ statement, compact = false, showLink = false }) {
                   aria-hidden={position === 'far' ? 'true' : undefined}
                   tabIndex={position === 'far' ? -1 : 0}
                 >
-                  {slide.src && <img src={slide.src} alt={position === 'current' ? slide.alt : ''} loading="lazy" decoding="async" draggable="false" />}
+                  {slide.src && <img src={slide.src} alt={position === 'current' ? slide.alt : ''} loading="lazy" decoding="async" draggable="false" style={slide.objectPosition ? { objectPosition: slide.objectPosition } : undefined} />}
                   {position === 'current' ? (
                     <span className="approach-slide-caption">
                       <span>{String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>

@@ -165,8 +165,8 @@ h1, h2, h3, p { margin-top: 0; }
 .approach-gallery-heading > span:last-child { color: #82747a; font-size: 6px; }
 .approach-gallery-stage { position: relative; height: 245px; perspective: 1100px; }
 .approach-card-stack { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
-.approach-slide { position: absolute; top: 50%; left: 50%; display: block; width: 77%; height: 87%; padding: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.16); border-radius: 11px; color: white; background: #100d0f; box-shadow: 0 16px 38px rgba(0,0,0,.42); transform: translate(-50%, -50%); transition: transform .62s cubic-bezier(.2,.8,.2,1), opacity .42s ease, filter .42s ease, border-color .3s ease, box-shadow .42s ease; }
-.approach-slide-current { z-index: 3; border-color: rgba(255,130,154,.5); box-shadow: 0 20px 46px rgba(0,0,0,.52), 0 0 26px rgba(227,70,99,.13); }
+.approach-slide { position: absolute; top: 50%; left: 50%; display: block; width: 77%; height: 87%; padding: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 11px; color: white; background: #100d0f; box-shadow: 0 16px 38px rgba(0,0,0,.42); transform: translate(-50%, -50%); transition: transform .62s cubic-bezier(.2,.8,.2,1), opacity .42s ease, filter .42s ease, border-color .3s ease, box-shadow .42s ease; isolation: isolate; }
+.approach-slide-current { z-index: 3; border-color: rgba(255,130,154,.38); box-shadow: 0 20px 46px rgba(0,0,0,.52), inset 0 0 0 1px rgba(255,255,255,.025), 0 0 26px rgba(227,70,99,.13); }
 .approach-slide-current { transform: translate(-50%, -50%) translateZ(55px); }
 .approach-slide-prev { z-index: 2; opacity: .68; filter: brightness(.58) saturate(.78); cursor: pointer; transform: translate(-50%, -50%) translateX(-43%) translateY(9px) rotateY(17deg) translateZ(-80px) scale(.8); }
 .approach-slide-next { z-index: 2; opacity: .68; filter: brightness(.58) saturate(.78); cursor: pointer; transform: translate(-50%, -50%) translateX(43%) translateY(9px) rotateY(-17deg) translateZ(-80px) scale(.8); }
