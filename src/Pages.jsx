@@ -93,7 +93,7 @@ const projects = [
     tags: ['E-Commerce', 'Localized Communication', 'Capstone Project','Prototype Design','Individual Projects'],
     link: '',
     gallery: [
-      { src: publicAsset(''), label: 'Localized communication overview' },
+      { src: '', label: 'Localized communication overview' },
       { src: '', label: 'Work breakdown structure' },
       { src: '', label: 'Secure messaging flow' },
       { src: '', label: 'System dashboard' },
